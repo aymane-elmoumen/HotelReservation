@@ -1,0 +1,122 @@
+<UserControl x:Class="HotelReservation.BackOffice.Views.ReservationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="380"/>
+        </Grid.ColumnDefinitions>
+
+<Border Grid.Column="0" Background="White" CornerRadius="8" Padding="16" BorderBrush="#E2E8F0" BorderThickness="1">
+            <DockPanel>
+                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <TextBox x:Name="TxtSearch" Width="180" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="CmbStatutFilter" Width="135" Margin="0,0,8,0">
+                        <ComboBoxItem Content="Tous statuts" IsSelected="True" Tag=""/>
+                        <ComboBoxItem Content="EnAttente" Tag="EnAttente"/>
+                        <ComboBoxItem Content="Confirmee" Tag="Confirmee"/>
+                        <ComboBoxItem Content="EnCours" Tag="EnCours"/>
+                        <ComboBoxItem Content="Terminee" Tag="Terminee"/>
+                        <ComboBoxItem Content="Annulee" Tag="Annulee"/>
+                    </ComboBox>
+                    <ComboBox x:Name="CmbSort" Width="130" Margin="0,0,8,0">
+                        <ComboBoxItem Content="Tri : Récent" IsSelected="True" Tag="id"/>
+                        <ComboBoxItem Content="Tri : Arrivée" Tag="date"/>
+                        <ComboBoxItem Content="Tri : Montant" Tag="montant"/>
+                        <ComboBoxItem Content="Tri : Référence" Tag="reference"/>
+                    </ComboBox>
+                    <CheckBox x:Name="ChkDesc" Content="Décroissant" IsChecked="True" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Button Content="Filtrer" Style="{StaticResource PrimaryButton}" Click="BtnSearch_Click"/>
+                </WrapPanel>
+
+<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <Button Content="◀ Précédent" Style="{StaticResource SecondaryButton}" Click="BtnPrev_Click" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="LblPage" Text="Page 1 / 1" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                    <Button Content="Suivant ▶" Style="{StaticResource SecondaryButton}" Click="BtnNext_Click"/>
+                </StackPanel>
+
+<DataGrid x:Name="GridReservations" SelectionChanged="GridReservations_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Référence" Binding="{Binding Reference}" Width="125"/>
+                        <DataGridTextColumn Header="Client" Binding="{Binding Client.NomComplet}" Width="*"/>
+                        <DataGridTextColumn Header="Ch." Binding="{Binding Chambre.Numero}" Width="55"/>
+                        <DataGridTextColumn Header="Arrivée" Binding="{Binding DateArrivee, StringFormat={}{0:dd/MM/yyyy}}" Width="90"/>
+                        <DataGridTextColumn Header="Départ" Binding="{Binding DateDepart, StringFormat={}{0:dd/MM/yyyy}}" Width="90"/>
+                        <DataGridTextColumn Header="Total" Binding="{Binding MontantTotal, StringFormat={}{0:N2}}" Width="85"/>
+                        <DataGridTextColumn Header="Reste" Binding="{Binding ResteAPayer, StringFormat={}{0:N2}}" Width="80"/>
+                        <DataGridTextColumn Header="Statut" Binding="{Binding Statut}" Width="95"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+
+<Border Grid.Column="2" Background="White" CornerRadius="8" Padding="16" BorderBrush="#E2E8F0" BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock x:Name="LblFormTitle" Text="Nouvelle Réservation" FontSize="16" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,10"/>
+
+<TextBlock Text="Client *"/>
+                    <ComboBox x:Name="CmbClient" DisplayMemberPath="NomComplet" SelectedValuePath="Id" Margin="0,2,0,8"/>
+
+<TextBlock Text="Chambre *"/>
+                    <ComboBox x:Name="CmbChambre" DisplayMemberPath="Numero" SelectedValuePath="Id" Margin="0,2,0,8"/>
+
+<UniformGrid Columns="2" Margin="0,0,0,8">
+                        <StackPanel Margin="0,0,6,0">
+                            <TextBlock Text="Arrivée"/><DatePicker x:Name="DpArrivee" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Départ"/><DatePicker x:Name="DpDepart" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </UniformGrid>
+
+<UniformGrid Columns="2" Margin="0,0,0,8">
+                        <StackPanel Margin="0,0,6,0">
+                            <TextBlock Text="Nb Personnes"/><TextBox x:Name="TxtPersonnes" Text="2" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Statut"/>
+                            <ComboBox x:Name="CmbStatut" Margin="0,2,0,0">
+                                <ComboBoxItem Content="EnAttente"/>
+                                <ComboBoxItem Content="Confirmee" IsSelected="True"/>
+                                <ComboBoxItem Content="EnCours"/>
+                                <ComboBoxItem Content="Terminee"/>
+                                <ComboBoxItem Content="Annulee"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </UniformGrid>
+
+<TextBlock Text="Commentaires"/>
+                    <TextBox x:Name="TxtCommentaires" Margin="0,2,0,10"/>
+
+<UniformGrid Columns="2" Margin="0,0,0,8">
+                        <Button Content="Enregistrer" Style="{StaticResource PrimaryButton}" Click="BtnSave_Click" Margin="0,0,6,0"/>
+                        <Button Content="Nouvelle" Style="{StaticResource SecondaryButton}" Click="BtnNew_Click"/>
+                    </UniformGrid>
+
+<Separator Margin="0,8,0,10"/>
+                    <TextBlock Text="Actions sur la sélection" FontWeight="Bold" Margin="0,0,0,8"/>
+
+<UniformGrid Columns="2" Margin="0,0,0,8">
+                        <Button Content="📄 Éditer PDF + QR" Style="{StaticResource AccentButton}" Click="BtnGeneratePdf_Click" Margin="0,0,6,0"/>
+                        <Button Content="✉️ Envoyer Email" Style="{StaticResource PrimaryButton}" Click="BtnSendEmail_Click"/>
+                    </UniformGrid>
+
+<UniformGrid Columns="3" Margin="0,0,0,10">
+                        <Button Content="Confirmer" Style="{StaticResource SecondaryButton}" Click="BtnQuickConfirm_Click" Margin="0,0,4,0"/>
+                        <Button Content="Check-In" Style="{StaticResource SecondaryButton}" Click="BtnQuickCheckIn_Click" Margin="0,0,4,0"/>
+                        <Button Content="Check-Out" Style="{StaticResource SecondaryButton}" Click="BtnQuickCheckOut_Click"/>
+                    </UniformGrid>
+
+<Border BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8" Background="#F8FAFC">
+                        <StackPanel>
+                            <TextBlock Text="Aperçu QR Code" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                            <Image x:Name="ImgQrPreview" Width="130" Height="130"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

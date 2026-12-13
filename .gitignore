@@ -1,0 +1,20 @@
+# Visual Studio / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.sln.docstates
+TestResults/
+*.db
+*.db-shm
+*.db-wal
+*.pdf
+shared/data/logs/*.log
+shared/data/pdfs/*.pdf
+shared/data/outbox/*.eml
+shared/data/images/*
+!shared/data/images/.gitkeep
+!shared/data/logs/.gitkeep
+!shared/data/pdfs/.gitkeep
+!shared/data/outbox/.gitkeep

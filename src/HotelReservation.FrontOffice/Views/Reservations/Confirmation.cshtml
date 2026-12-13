@@ -1,0 +1,39 @@
+@model HotelReservation.FrontOffice.Models.ReservationConfirmationViewModel
+@{
+    ViewData["Title"] = "Confirmation de réservation";
+    var r = Model.Reservation;
+}
+
+<div class="card shadow border-0">
+    <div class="card-body p-4">
+        <div class="alert alert-success">
+            <h4 class="alert-heading fw-bold">✅ Réservation enregistrée : @r.Reference</h4>
+            <p class="mb-0">Un email de confirmation avec votre bon PDF a été envoyé à <strong>@r.Client?.Email</strong>.</p>
+        </div>
+
+        <div class="row align-items-center mt-3">
+            <div class="col-md-8">
+                <h5 class="fw-bold mb-3">Récapitulatif de votre séjour</h5>
+                <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item"><strong>Client :</strong> @r.Client?.NomComplet</li>
+                    <li class="list-group-item"><strong>Chambre :</strong> N° @r.Chambre?.Numero (@r.Chambre?.TypeChambre?.Nom)</li>
+                    <li class="list-group-item"><strong>Du :</strong> @r.DateArrivee.ToString("dd/MM/yyyy") <strong>au</strong> @r.DateDepart.ToString("dd/MM/yyyy") (@r.CalculerNombreNuits() nuit(s))</li>
+                    <li class="list-group-item"><strong>Montant Total :</strong> @r.MontantTotal.ToString("N2") MAD (Payé : @r.MontantPaye.ToString("N2") MAD)</li>
+                    <li class="list-group-item"><strong>Statut :</strong> <span class="badge bg-primary">@r.Statut</span></li>
+                </ul>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a asp-action="DownloadPdf" asp-route-id="@r.Id" class="btn btn-danger fw-semibold">📄 Télécharger Bon PDF avec QR Code</a>
+                    <a asp-action="MesReservations" class="btn btn-outline-primary">Voir mes réservations</a>
+                </div>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <div class="border rounded p-3 bg-light">
+                    <p class="small text-muted fw-semibold mb-2">Votre QR Code d'arrivée</p>
+                    <img src="data:image/png;base64,@Model.QrCodeBase64" alt="QR Code @r.Reference" class="img-fluid" style="max-width:190px;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

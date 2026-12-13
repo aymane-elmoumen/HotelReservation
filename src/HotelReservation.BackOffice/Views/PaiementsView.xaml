@@ -1,0 +1,73 @@
+<UserControl x:Class="HotelReservation.BackOffice.Views.PaiementsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+<Border Grid.Column="0" Background="White" CornerRadius="8" Padding="16" BorderBrush="#E2E8F0" BorderThickness="1">
+            <DockPanel>
+                <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <TextBox x:Name="TxtSearch" Width="190" Margin="0,0,8,0"/>
+                    <ComboBox x:Name="CmbStatutFilter" Width="130" Margin="0,0,8,0">
+                        <ComboBoxItem Content="Tous statuts" IsSelected="True" Tag=""/>
+                        <ComboBoxItem Content="Paye" Tag="Paye"/>
+                        <ComboBoxItem Content="EnAttente" Tag="EnAttente"/>
+                        <ComboBoxItem Content="Rembourse" Tag="Rembourse"/>
+                    </ComboBox>
+                    <ComboBox x:Name="CmbSort" Width="125" Margin="0,0,8,0">
+                        <ComboBoxItem Content="Tri : Date" IsSelected="True" Tag="date"/>
+                        <ComboBoxItem Content="Tri : Montant" Tag="montant"/>
+                    </ComboBox>
+                    <Button Content="Filtrer" Style="{StaticResource PrimaryButton}" Click="BtnSearch_Click"/>
+                </WrapPanel>
+
+<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <Button Content="◀ Précédent" Style="{StaticResource SecondaryButton}" Click="BtnPrev_Click" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="LblPage" Text="Page 1 / 1" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                    <Button Content="Suivant ▶" Style="{StaticResource SecondaryButton}" Click="BtnNext_Click"/>
+                </StackPanel>
+
+<DataGrid x:Name="GridPaiements" SelectionChanged="GridPaiements_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Transaction" Binding="{Binding ReferenceTransaction}" Width="120"/>
+                        <DataGridTextColumn Header="Réservation" Binding="{Binding Reservation.Reference}" Width="125"/>
+                        <DataGridTextColumn Header="Client" Binding="{Binding Reservation.Client.NomComplet}" Width="*"/>
+                        <DataGridTextColumn Header="Montant (MAD)" Binding="{Binding Montant, StringFormat={}{0:N2}}" Width="110"/>
+                        <DataGridTextColumn Header="Mode" Binding="{Binding Mode}" Width="105"/>
+                        <DataGridTextColumn Header="Statut" Binding="{Binding Statut}" Width="90"/>
+                        <DataGridTextColumn Header="Date" Binding="{Binding DatePaiement, StringFormat={}{0:dd/MM/yyyy}}" Width="90"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+
+<Border Grid.Column="2" Background="White" CornerRadius="8" Padding="16" BorderBrush="#E2E8F0" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="Enregistrer un Paiement" FontSize="16" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,12"/>
+                <TextBlock Text="Réservation *"/>
+                <ComboBox x:Name="CmbReservation" DisplayMemberPath="Reference" SelectedValuePath="Id" Margin="0,2,0,8"/>
+                <TextBlock Text="Montant (MAD) *"/><TextBox x:Name="TxtMontant" Text="500" Margin="0,2,0,8"/>
+                <TextBlock Text="Mode de paiement"/>
+                <ComboBox x:Name="CmbMode" Margin="0,2,0,8">
+                    <ComboBoxItem Content="CarteBancaire" IsSelected="True"/>
+                    <ComboBoxItem Content="Especes"/>
+                    <ComboBoxItem Content="Virement"/>
+                </ComboBox>
+                <TextBlock Text="Statut"/>
+                <ComboBox x:Name="CmbStatut" Margin="0,2,0,8">
+                    <ComboBoxItem Content="EnAttente"/>
+                    <ComboBoxItem Content="Paye" IsSelected="True"/>
+                    <ComboBoxItem Content="Rembourse"/>
+                </ComboBox>
+                <TextBlock Text="Notes"/><TextBox x:Name="TxtNotes" Margin="0,2,0,14"/>
+
+<Button Content="Enregistrer Paiement" Style="{StaticResource PrimaryButton}" Click="BtnSave_Click" Margin="0,0,0,8"/>
+                <Button Content="Supprimer sélection" Style="{StaticResource DangerButton}" Click="BtnDelete_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

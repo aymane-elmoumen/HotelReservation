@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HotelReservation.BackOffice/HotelReservation.BackOffice.csproj" />
+    <Project Path="src/HotelReservation.Core/HotelReservation.Core.csproj" />
+    <Project Path="src/HotelReservation.Data/HotelReservation.Data.csproj" />
+    <Project Path="src/HotelReservation.FrontOffice/HotelReservation.FrontOffice.csproj" />
+    <Project Path="src/HotelReservation.Services/HotelReservation.Services.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HotelReservation.Tests/HotelReservation.Tests.csproj" />
+  </Folder>
+</Solution>

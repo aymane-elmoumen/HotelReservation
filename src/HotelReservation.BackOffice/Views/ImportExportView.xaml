@@ -1,0 +1,48 @@
+<UserControl x:Class="HotelReservation.BackOffice.Views.ImportExportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+<UniformGrid Grid.Row="0" Columns="2">
+
+<Border Background="White" CornerRadius="8" Padding="18" Margin="0,0,8,0" BorderBrush="#E2E8F0" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="📤 Exportation des Données" FontSize="16" FontWeight="Bold" Foreground="#1E3A8A" Margin="0,0,0,12"/>
+                    <UniformGrid Columns="2" Margin="0,0,0,8">
+                        <Button Content="Clients → Excel (.xlsx)" Style="{StaticResource PrimaryButton}" Click="BtnExportClientsXlsx_Click" Margin="0,0,6,0"/>
+                        <Button Content="Clients → CSV (.csv)" Style="{StaticResource SecondaryButton}" Click="BtnExportClientsCsv_Click"/>
+                    </UniformGrid>
+                    <UniformGrid Columns="2" Margin="0,0,0,8">
+                        <Button Content="Réservations → Excel" Style="{StaticResource PrimaryButton}" Click="BtnExportResXlsx_Click" Margin="0,0,6,0"/>
+                        <Button Content="Réservations → CSV" Style="{StaticResource SecondaryButton}" Click="BtnExportResCsv_Click"/>
+                    </UniformGrid>
+                    <UniformGrid Columns="2">
+                        <Button Content="Chambres → Excel" Style="{StaticResource PrimaryButton}" Click="BtnExportChambresXlsx_Click" Margin="0,0,6,0"/>
+                        <Button Content="Chambres → CSV" Style="{StaticResource SecondaryButton}" Click="BtnExportChambresCsv_Click"/>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+<Border Background="White" CornerRadius="8" Padding="18" Margin="8,0,0,0" BorderBrush="#E2E8F0" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="📥 Importation des Clients" FontSize="16" FontWeight="Bold" Foreground="#0F766E" Margin="0,0,0,8"/>
+                    <TextBlock Text="Colonnes attendues : Nom, Prenom, Email, Telephone, Adresse, PieceIdentite" Foreground="#64748B" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                    <Button Content="Importer Clients depuis Excel (.xlsx)" Style="{StaticResource AccentButton}" Click="BtnImportClientsXlsx_Click" Margin="0,0,0,10"/>
+                    <Button Content="Importer Clients depuis CSV (.csv)" Style="{StaticResource SecondaryButton}" Click="BtnImportClientsCsv_Click"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+<Border Grid.Row="2" Background="White" CornerRadius="8" Padding="18" BorderBrush="#E2E8F0" BorderThickness="1">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Journal d'exécution Import / Export" FontWeight="Bold" Margin="0,0,0,8"/>
+                <TextBox x:Name="TxtRapport" IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" Text="Prêt."/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
