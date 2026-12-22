@@ -3,58 +3,60 @@
     ViewData["Title"] = "Créer un compte";
 }
 
-<div class="row justify-content-center">
+<div class="row justify-content-center py-3">
     <div class="col-md-7">
-        <div class="card shadow-sm border-0">
-            <div class="card-body p-4">
-                <h3 class="fw-bold text-primary mb-3">Création de Compte Client</h3>
-                <form asp-action="Register" method="post">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label asp-for="Nom" class="form-label fw-semibold"></label>
-                            <input asp-for="Nom" class="form-control" />
-                            <span asp-validation-for="Nom" class="text-danger small"></span>
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="Prenom" class="form-label fw-semibold">Prénom</label>
-                            <input asp-for="Prenom" class="form-control" />
-                            <span asp-validation-for="Prenom" class="text-danger small"></span>
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="Email" class="form-label fw-semibold"></label>
-                            <input asp-for="Email" class="form-control" />
-                            <span asp-validation-for="Email" class="text-danger small"></span>
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="Telephone" class="form-label fw-semibold">Téléphone</label>
-                            <input asp-for="Telephone" class="form-control" />
-                            <span asp-validation-for="Telephone" class="text-danger small"></span>
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="NumeroPieceIdentite" class="form-label fw-semibold">CIN / Passeport</label>
-                            <input asp-for="NumeroPieceIdentite" class="form-control" />
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="Adresse" class="form-label fw-semibold"></label>
-                            <input asp-for="Adresse" class="form-control" />
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="Password" class="form-label fw-semibold">Mot de passe</label>
-                            <input asp-for="Password" class="form-control" />
-                            <span asp-validation-for="Password" class="text-danger small"></span>
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="ConfirmPassword" class="form-label fw-semibold">Confirmer mot de passe</label>
-                            <input asp-for="ConfirmPassword" class="form-control" />
-                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100 fw-semibold mt-4">Créer mon compte</button>
-                </form>
+        <div class="atlas-card p-4 p-lg-5">
+            <div class="mb-4">
+                <div class="font-script" style="font-size:1.6rem;">Bienvenue</div>
+                <h3 class="fw-bold mb-1">Création de Compte Client</h3>
+                <p class="text-muted small mb-0">Rejoignez l'Hôtel Atlas Royal pour réserver votre séjour en quelques clics.</p>
             </div>
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Nom" class="form-label small fw-semibold"></label>
+                        <input asp-for="Nom" class="form-control" />
+                        <span asp-validation-for="Nom" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Prenom" class="form-label small fw-semibold">Prénom</label>
+                        <input asp-for="Prenom" class="form-control" />
+                        <span asp-validation-for="Prenom" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label small fw-semibold"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Telephone" class="form-label small fw-semibold">Téléphone</label>
+                        <input asp-for="Telephone" class="form-control" />
+                        <span asp-validation-for="Telephone" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="NumeroPieceIdentite" class="form-label small fw-semibold">CIN / Passeport</label>
+                        <input asp-for="NumeroPieceIdentite" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Adresse" class="form-label small fw-semibold"></label>
+                        <input asp-for="Adresse" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Password" class="form-label small fw-semibold">Mot de passe</label>
+                        <input asp-for="Password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="ConfirmPassword" class="form-label small fw-semibold">Confirmer mot de passe</label>
+                        <input asp-for="ConfirmPassword" class="form-control" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-atlas w-100 py-2 fw-semibold mt-4">Créer mon compte</button>
+            </form>
         </div>
     </div>
 </div>

@@ -1,0 +1,101 @@
+<Window x:Class="HotelReservation.BackOffice.Views.SmtpSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configuration SMTP — Envoi d'emails"
+        Height="610" Width="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F8FAFC">
+    <Border Padding="24">
+        <StackPanel>
+            <TextBlock Text="Configuration du serveur SMTP" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+            <TextBlock Text="Configurez votre fournisseur SMTP pour envoyer les confirmations de réservation par email."
+                       Foreground="#64748B" FontSize="12.5" TextWrapping="Wrap" Margin="0,4,0,14"/>
+
+            <TextBlock Text="Préréglages rapides :" FontWeight="SemiBold" FontSize="12" Foreground="#334155" Margin="0,0,0,6"/>
+            <WrapPanel Margin="0,0,0,14">
+                <Button Content="Gmail (587)" Click="PresetGmail_Click" Margin="0,0,8,4" Padding="10,5" Background="#E2E8F0" BorderThickness="0"/>
+                <Button Content="Outlook / 365 (587)" Click="PresetOutlook_Click" Margin="0,0,8,4" Padding="10,5" Background="#E2E8F0" BorderThickness="0"/>
+                <Button Content="Mailtrap (587)" Click="PresetMailtrap_Click" Margin="0,0,8,4" Padding="10,5" Background="#E2E8F0" BorderThickness="0"/>
+                <Button Content="Brevo (587)" Click="PresetBrevo_Click" Margin="0,0,0,4" Padding="10,5" Background="#E2E8F0" BorderThickness="0"/>
+            </WrapPanel>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Serveur SMTP (Host)" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtHost" Padding="8,6" Margin="0,0,0,10"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Port" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtPort" Padding="8,6" Margin="0,0,0,10"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Nom d'utilisateur (Email)" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtUsername" Padding="8,6" Margin="0,0,0,10"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Mot de passe / App Password" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="TxtPassword" Padding="8,6" Margin="0,0,0,10"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="Astuce Gmail : activez la validation en 2 étapes puis créez un « Mot de passe d'application » Google (16 caractères)."
+                       Foreground="#64748B" FontSize="11" TextWrapping="Wrap" Margin="0,-4,0,10"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Email expéditeur (From)" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtFromEmail" Padding="8,6" Margin="0,0,0,10"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Nom expéditeur" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,4"/>
+                    <TextBox x:Name="TxtFromName" Padding="8,6" Margin="0,0,0,10"/>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,2,0,14">
+                <CheckBox x:Name="ChkSsl" Content="Activer SSL / TLS" IsChecked="True" Margin="0,0,20,0"/>
+                <CheckBox x:Name="ChkFallback" Content="Sauvegarder en .eml si SMTP échoue" IsChecked="True"/>
+            </StackPanel>
+
+            <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="Tester la configuration SMTP" FontWeight="SemiBold" FontSize="12.5" Foreground="#1E3A8A" Margin="0,0,0,6"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtTestEmail" Grid.Column="0" Padding="8,6" ToolTip="Email destinataire pour le test"/>
+                        <Button x:Name="BtnTest" Grid.Column="2" Content="Tester l'envoi" Click="BtnTest_Click"
+                                Padding="14,6" Background="#0F766E" Foreground="White" FontWeight="SemiBold" BorderThickness="0"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Annuler" Click="BtnCancel_Click" Padding="16,8" Margin="0,0,10,0" Background="#E2E8F0" BorderThickness="0"/>
+                <Button Content="Enregistrer" Click="BtnSave_Click" Padding="20,8" Background="#0F172A" Foreground="White" FontWeight="SemiBold" BorderThickness="0"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

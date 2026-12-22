@@ -7,57 +7,56 @@
 
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="card shadow-sm border-0">
-            <div class="card-body p-4">
-                <h3 class="fw-bold text-primary mb-3">Réserver — Chambre N° @Model.Chambre?.Numero (@Model.Chambre?.TypeChambre?.Nom)</h3>
-                <div class="alert alert-light border mb-4">
-                    <strong>Tarif :</strong> @Model.Chambre?.TypeChambre?.TarifParNuit.ToString("N2") MAD / nuit •
-                    <strong>Capacité max :</strong> @Model.Chambre?.TypeChambre?.CapaciteMax personnes •
-                    <strong>Estimation (@nuits nuit(s)) :</strong> <span class="text-success fw-bold">@total.ToString("N2") MAD</span>
+        <div class="atlas-card p-4 p-lg-5">
+            <div class="font-script" style="font-size:1.5rem;">Votre Séjour</div>
+            <h3 class="fw-bold mb-3">Réserver — Chambre N° @Model.Chambre?.Numero (@Model.Chambre?.TypeChambre?.Nom)</h3>
+            <div class="p-3 rounded-3 mb-4" style="background-color:var(--atlas-cream);border:1px solid var(--atlas-border);">
+                <strong>Tarif :</strong> @Model.Chambre?.TypeChambre?.TarifParNuit.ToString("N2") MAD / nuit •
+                <strong>Capacité max :</strong> @Model.Chambre?.TypeChambre?.CapaciteMax personnes •
+                <strong>Estimation (@nuits nuit(s)) :</strong> <span class="fw-bold" style="color:var(--atlas-gold);">@total.ToString("N2") MAD</span>
+            </div>
+
+            <form asp-action="Reserver" method="post">
+                <input type="hidden" asp-for="ChambreId" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="DateArrivee" class="form-label small fw-semibold">Date d'arrivée</label>
+                        <input asp-for="DateArrivee" type="date" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="DateDepart" class="form-label small fw-semibold">Date de départ</label>
+                        <input asp-for="DateDepart" type="date" class="form-control" />
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="NombrePersonnes" class="form-label small fw-semibold">Nombre de personnes</label>
+                        <input asp-for="NombrePersonnes" type="number" min="1" max="@(Model.Chambre?.TypeChambre?.CapaciteMax ?? 4)" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="ModePaiement" class="form-label small fw-semibold">Mode de paiement</label>
+                        <select asp-for="ModePaiement" class="form-select" asp-items="Html.GetEnumSelectList<HotelReservation.Core.Enums.ModePaiement>()"></select>
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="form-check mb-2">
+                            <input asp-for="PayerEnLigneMaintenant" class="form-check-input" />
+                            <label asp-for="PayerEnLigneMaintenant" class="form-check-label small fw-semibold">Régler maintenant (confirmation immédiate)</label>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Commentaires" class="form-label small fw-semibold">Demandes particulières / Commentaires</label>
+                        <textarea asp-for="Commentaires" rows="3" class="form-control" placeholder="Ex : Arrivée tardive, lit bébé..."></textarea>
+                    </div>
                 </div>
 
-                <form asp-action="Reserver" method="post">
-                    <input type="hidden" asp-for="ChambreId" />
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <label asp-for="DateArrivee" class="form-label fw-semibold">Date d'arrivée</label>
-                            <input asp-for="DateArrivee" type="date" class="form-control" />
-                        </div>
-                        <div class="col-md-4">
-                            <label asp-for="DateDepart" class="form-label fw-semibold">Date de départ</label>
-                            <input asp-for="DateDepart" type="date" class="form-control" />
-                        </div>
-                        <div class="col-md-4">
-                            <label asp-for="NombrePersonnes" class="form-label fw-semibold">Nombre de personnes</label>
-                            <input asp-for="NombrePersonnes" type="number" min="1" max="@(Model.Chambre?.TypeChambre?.CapaciteMax ?? 4)" class="form-control" />
-                        </div>
-
-                        <div class="col-md-6">
-                            <label asp-for="ModePaiement" class="form-label fw-semibold">Mode de paiement</label>
-                            <select asp-for="ModePaiement" class="form-select" asp-items="Html.GetEnumSelectList<HotelReservation.Core.Enums.ModePaiement>()"></select>
-                        </div>
-
-                        <div class="col-md-6 d-flex align-items-end">
-                            <div class="form-check mb-2">
-                                <input asp-for="PayerEnLigneMaintenant" class="form-check-input" />
-                                <label asp-for="PayerEnLigneMaintenant" class="form-check-label fw-semibold">Régler maintenant (confirmation immédiate)</label>
-                            </div>
-                        </div>
-
-                        <div class="col-12">
-                            <label asp-for="Commentaires" class="form-label fw-semibold">Demandes particulières / Commentaires</label>
-                            <textarea asp-for="Commentaires" rows="3" class="form-control" placeholder="Ex : Arrivée tardive, lit bébé..."></textarea>
-                        </div>
-                    </div>
-
-                    <div class="mt-4 d-flex gap-2">
-                        <button type="submit" class="btn btn-success btn-lg fw-semibold">Confirmer la réservation</button>
-                        <a asp-controller="Chambres" asp-action="Index" class="btn btn-outline-secondary btn-lg">Annuler</a>
-                    </div>
-                </form>
-            </div>
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-atlas btn-lg">Confirmer la réservation</button>
+                    <a asp-controller="Chambres" asp-action="Index" class="btn btn-atlas-outline btn-lg">Annuler</a>
+                </div>
+            </form>
         </div>
     </div>
 </div>

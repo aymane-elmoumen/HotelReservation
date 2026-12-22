@@ -1,4 +1,6 @@
 using System.IO;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using HotelReservation.Core.Interfaces;
 using HotelReservation.Core.Models;
 using HotelReservation.Data;
@@ -16,18 +18,18 @@ public static class AppServices
     public static IPdfService PdfService { get; } = new PdfReservationService();
     public static Employe? CurrentEmploye { get; set; }
 
-public static void Initialize()
+    public static void Initialize()
     {
         var config = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: true, reloadOnChange: false)
             .Build();
 
-var conn = config.GetConnectionString("DefaultConnection");
+        var conn = config.GetConnectionString("DefaultConnection");
         if (!string.IsNullOrWhiteSpace(conn))
             ConnectionString = conn;
 
-var emailSection = config.GetSection("EmailSettings");
+        var emailSection = config.GetSection("EmailSettings");
         if (emailSection.Exists())
         {
             EmailConfig = new EmailSettings
@@ -43,13 +45,51 @@ var emailSection = config.GetSection("EmailSettings");
             };
         }
 
-Logger = new FileLoggerService();
+        Logger = new FileLoggerService();
     }
 
-public static HotelDbContext CreateDbContext() => HotelDbContextFactory.Create(ConnectionString);
+    public static void SaveEmailSettings(EmailSettings updated)
+    {
+        EmailConfig = updated;
+
+        var targets = new List<string>
+        {
+            Path.Combine(AppContext.BaseDirectory, "appsettings.json")
+        };
+
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null)
+        {
+            var bo = Path.Combine(dir.FullName, "src", "HotelReservation.BackOffice", "appsettings.json");
+            var fo = Path.Combine(dir.FullName, "src", "HotelReservation.FrontOffice", "appsettings.json");
+            if (File.Exists(bo)) targets.Add(bo);
+            if (File.Exists(fo)) targets.Add(fo);
+            dir = dir.Parent;
+        }
+
+        foreach (var path in targets.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            try
+            {
+                var root = File.Exists(path)
+                    ? JsonNode.Parse(File.ReadAllText(path))?.AsObject() ?? new JsonObject()
+                    : new JsonObject();
+
+                root["EmailSettings"] = JsonSerializer.SerializeToNode(updated);
+                File.WriteAllText(path, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
+            }
+            catch
+            {
+                // Ignore read-only or inaccessible copies
+            }
+        }
+    }
+
+    public static HotelDbContext CreateDbContext() => HotelDbContextFactory.Create(ConnectionString);
     public static HotelDataService CreateDataService(HotelDbContext ctx) => new(ctx);
     public static IAuthService CreateAuthService(HotelDbContext ctx) => new AuthService(ctx, Logger);
     public static IEmailService CreateEmailService() => new EmailService(EmailConfig, Logger);
+    public static EmailService CreateConcreteEmailService() => new(EmailConfig, Logger);
     public static IExcelCsvService CreateExcelCsvService(HotelDbContext ctx) => new ExcelCsvService(ctx, CreateAuthService(ctx), Logger);
     public static AlerteService CreateAlerteService(HotelDbContext ctx) => new(ctx);
 }

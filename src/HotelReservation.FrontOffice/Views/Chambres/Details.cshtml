@@ -4,45 +4,44 @@
     var images = Model.TypeChambre?.Images.ToList() ?? new();
 }
 
-<div class="card shadow-sm border-0">
-    <div class="card-body p-4">
-        <div class="row g-4">
-            <div class="col-md-6">
-                @if (images.Any())
-                {
-                    <img src="/shared-images/@images.First().CheminFichier" class="img-fluid rounded mb-2" style="max-height:340px;width:100%;object-fit:cover;" alt="Chambre @Model.Numero" />
-                    <div class="d-flex gap-2 flex-wrap">
-                        @foreach (var img in images.Skip(1))
-                        {
-                            <img src="/shared-images/@img.CheminFichier" class="rounded border" style="width:90px;height:65px;object-fit:cover;" alt="@img.Legende" />
-                        }
-                    </div>
-                }
-                else
-                {
-                    <div class="rounded d-flex align-items-center justify-content-center text-white fw-bold fs-4" style="height:300px;background:linear-gradient(120deg,#1e3a8a,#0f766e);">
-                        Chambre N° @Model.Numero — @Model.TypeChambre?.Nom
-                    </div>
-                }
-            </div>
-            <div class="col-md-6">
-                <span class="badge bg-primary mb-2">@Model.TypeChambre?.Nom</span>
-                <h2 class="fw-bold">Chambre N° @Model.Numero (Étage @Model.Etage)</h2>
-                <p class="text-muted">@Model.TypeChambre?.Description</p>
-                <ul class="list-group list-group-flush mb-4">
-                    <li class="list-group-item"><strong>Tarif par nuit :</strong> @Model.TypeChambre?.TarifParNuit.ToString("N2") MAD</li>
-                    <li class="list-group-item"><strong>Capacité max :</strong> @Model.TypeChambre?.CapaciteMax personne(s)</li>
-                    <li class="list-group-item"><strong>Surface :</strong> @Model.TypeChambre?.SurfaceM2 m²</li>
-                    <li class="list-group-item"><strong>Équipements :</strong> @Model.TypeChambre?.Equipements</li>
-                </ul>
-                <div class="d-flex gap-2">
-                    <a asp-controller="Reservations" asp-action="Reserver"
-                       asp-route-chambreId="@Model.Id"
-                       asp-route-arrivee="@ViewBag.DateArrivee"
-                       asp-route-depart="@ViewBag.DateDepart"
-                       class="btn btn-success btn-lg fw-semibold">Réserver cette chambre</a>
-                    <a asp-action="Index" class="btn btn-outline-secondary btn-lg">Retour</a>
+<div class="atlas-card p-4 p-lg-5">
+    <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+            @if (images.Any())
+            {
+                <img src="/shared-images/@images.First().CheminFichier" class="img-fluid rounded-3 mb-2" style="max-height:360px;width:100%;object-fit:cover;" alt="Chambre @Model.Numero" />
+                <div class="d-flex gap-2 flex-wrap">
+                    @foreach (var img in images.Skip(1))
+                    {
+                        <img src="/shared-images/@img.CheminFichier" class="rounded border" style="width:90px;height:65px;object-fit:cover;" alt="@img.Legende" />
+                    }
                 </div>
+            }
+            else
+            {
+                <div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-semibold fs-4"
+                     style="height:340px;background:linear-gradient(135deg,#7C6A46 0%,#2F281B 100%);">
+                    Chambre N° @Model.Numero — @Model.TypeChambre?.Nom
+                </div>
+            }
+        </div>
+        <div class="col-md-6">
+            <span class="atlas-price-badge d-inline-block mb-2">@Model.TypeChambre?.Nom</span>
+            <h2 class="fw-bold mb-2">Chambre N° @Model.Numero (Étage @Model.Etage)</h2>
+            <p class="text-muted mb-4">@Model.TypeChambre?.Description</p>
+            <ul class="list-group list-group-flush mb-4">
+                <li class="list-group-item px-0"><strong>Tarif par nuit :</strong> <span style="color:var(--atlas-gold);font-weight:600;">@Model.TypeChambre?.TarifParNuit.ToString("N2") MAD</span></li>
+                <li class="list-group-item px-0"><strong>Capacité max :</strong> @Model.TypeChambre?.CapaciteMax personne(s)</li>
+                <li class="list-group-item px-0"><strong>Surface :</strong> @Model.TypeChambre?.SurfaceM2 m²</li>
+                <li class="list-group-item px-0"><strong>Équipements :</strong> @Model.TypeChambre?.Equipements</li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a asp-controller="Reservations" asp-action="Reserver"
+                   asp-route-chambreId="@Model.Id"
+                   asp-route-arrivee="@ViewBag.DateArrivee"
+                   asp-route-depart="@ViewBag.DateDepart"
+                   class="btn btn-atlas btn-lg">Réserver cette chambre</a>
+                <a asp-action="Index" class="btn btn-atlas-outline btn-lg">Retour</a>
             </div>
         </div>
     </div>

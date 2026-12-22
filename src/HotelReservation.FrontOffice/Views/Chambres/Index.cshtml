@@ -3,55 +3,62 @@
     ViewData["Title"] = "Chambres Disponibles";
 }
 
-<h2 class="fw-bold mb-3">Chambres Disponibles</h2>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+    <div>
+        <div class="font-script" style="font-size:1.6rem;">Notre Collection</div>
+        <h2 class="atlas-section-title mb-0">Chambres Disponibles</h2>
+    </div>
+    <span class="text-muted small">@Model.Resultats.TotalCount chambre(s) trouvée(s)</span>
+</div>
 
-<form method="get" class="card shadow-sm border-0 mb-4">
-    <div class="card-body">
-        <div class="row g-2 align-items-end">
-            <div class="col-md-2">
-                <label class="form-label small fw-semibold">Arrivée</label>
-                <input type="date" name="DateArrivee" value="@Model.DateArrivee.ToString("yyyy-MM-dd")" class="form-control" />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label small fw-semibold">Départ</label>
-                <input type="date" name="DateDepart" value="@Model.DateDepart.ToString("yyyy-MM-dd")" class="form-control" />
-            </div>
-            <div class="col-md-1">
-                <label class="form-label small fw-semibold">Pers.</label>
-                <input type="number" name="NombrePersonnes" value="@Model.NombrePersonnes" min="1" max="6" class="form-control" />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label small fw-semibold">Catégorie</label>
-                <select name="TypeChambreId" class="form-select">
-                    <option value="">Toutes</option>
-                    @foreach (var t in Model.TypesChambres)
-                    {
-                        <option value="@t.Id" selected="@(Model.TypeChambreId == t.Id)">@t.Nom</option>
-                    }
-                </select>
-            </div>
-            <div class="col-md-2">
-                <label class="form-label small fw-semibold">Mot-clé</label>
-                <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Wi-Fi, 101..." />
-            </div>
-            <div class="col-md-2">
-                <label class="form-label small fw-semibold">Trier par</label>
-                <select name="SortBy" class="form-select">
-                    <option value="tarif" selected="@(Model.SortBy == "tarif")">Tarif</option>
-                    <option value="numero" selected="@(Model.SortBy == "numero")">Numéro</option>
-                    <option value="capacite" selected="@(Model.SortBy == "capacite")">Capacité</option>
-                </select>
-            </div>
-            <div class="col-md-1">
-                <button type="submit" class="btn btn-primary w-100">OK</button>
-            </div>
+<form method="get" class="atlas-card p-4 mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Arrivée</label>
+            <input type="date" name="DateArrivee" value="@Model.DateArrivee.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Départ</label>
+            <input type="date" name="DateDepart" value="@Model.DateDepart.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="col-md-1">
+            <label class="form-label small fw-semibold">Pers.</label>
+            <input type="number" name="NombrePersonnes" value="@Model.NombrePersonnes" min="1" max="6" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Catégorie</label>
+            <select name="TypeChambreId" class="form-select">
+                <option value="">Toutes</option>
+                @foreach (var t in Model.TypesChambres)
+                {
+                    <option value="@t.Id" selected="@(Model.TypeChambreId == t.Id)">@t.Nom</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Mot-clé</label>
+            <input type="text" name="SearchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Wi-Fi, 101..." />
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small fw-semibold">Trier par</label>
+            <select name="SortBy" class="form-select">
+                <option value="tarif" selected="@(Model.SortBy == "tarif")">Tarif</option>
+                <option value="numero" selected="@(Model.SortBy == "numero")">Numéro</option>
+                <option value="capacite" selected="@(Model.SortBy == "capacite")">Capacité</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-atlas w-100">OK</button>
         </div>
     </div>
 </form>
 
 @if (!Model.Resultats.Items.Any())
 {
-    <div class="alert alert-info">Aucune chambre disponible ne correspond à vos critères pour ces dates.</div>
+    <div class="alert alert-light border text-center py-5">
+        <i class="bi bi-calendar-x fs-2 text-muted d-block mb-2"></i>
+        Aucune chambre disponible ne correspond à vos critères pour ces dates.
+    </div>
 }
 else
 {
@@ -63,21 +70,21 @@ else
             decimal total = nuits * (ch.TypeChambre?.TarifParNuit ?? 0m);
 
             <div class="col-md-6 col-lg-4">
-                <div class="card h-100 shadow-sm border-0">
+                <div class="atlas-card h-100 d-flex flex-column">
                     @if (!string.IsNullOrEmpty(img))
                     {
-                        <img src="/shared-images/@img" class="card-img-top" style="height:185px;object-fit:cover;" alt="Chambre @ch.Numero" />
+                        <img src="/shared-images/@img" style="height:200px;width:100%;object-fit:cover;" alt="Chambre @ch.Numero" />
                     }
                     else
                     {
-                        <div class="d-flex align-items-center justify-content-center text-white fw-bold" style="height:185px;background:linear-gradient(120deg,#1e3a8a,#0f766e);">
+                        <div class="d-flex align-items-center justify-content-center text-white fw-semibold" style="height:200px;background:linear-gradient(135deg,#7C6A46 0%,#2F281B 100%);">
                             <span>Chambre N° @ch.Numero</span>
                         </div>
                     }
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h5 class="card-title fw-bold mb-0">@ch.TypeChambre?.Nom — N° @ch.Numero</h5>
-                            <span class="badge bg-secondary">Étage @ch.Etage</span>
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="fw-bold mb-0">@ch.TypeChambre?.Nom — N° @ch.Numero</h5>
+                            <span class="badge rounded-pill text-dark" style="background:var(--atlas-cream);">Étage @ch.Etage</span>
                         </div>
                         <p class="text-muted small mb-2">@ch.TypeChambre?.Description</p>
                         <p class="small mb-2"><strong>Capacité :</strong> @ch.TypeChambre?.CapaciteMax pers. • @ch.TypeChambre?.SurfaceM2 m²</p>
@@ -85,17 +92,17 @@ else
 
                         <div class="border-top pt-3 mt-2 d-flex justify-content-between align-items-center">
                             <div>
-                                <div class="fw-bold text-primary fs-5">@total.ToString("N2") MAD</div>
+                                <div class="fw-bold fs-5" style="color:var(--atlas-gold);">@total.ToString("N2") MAD</div>
                                 <div class="small text-muted">@nuits nuit(s) (@ch.TypeChambre?.TarifParNuit.ToString("N0") MAD/nuit)</div>
                             </div>
                             <div class="d-flex gap-2">
-                                <a asp-action="Details" asp-route-id="@ch.Id" asp-route-arrivee="@Model.DateArrivee.ToString("yyyy-MM-dd")" asp-route-depart="@Model.DateDepart.ToString("yyyy-MM-dd")" class="btn btn-outline-secondary btn-sm">Détails</a>
+                                <a asp-action="Details" asp-route-id="@ch.Id" asp-route-arrivee="@Model.DateArrivee.ToString("yyyy-MM-dd")" asp-route-depart="@Model.DateDepart.ToString("yyyy-MM-dd")" class="btn btn-atlas-outline btn-sm">Détails</a>
                                 <a asp-controller="Reservations" asp-action="Reserver"
                                    asp-route-chambreId="@ch.Id"
                                    asp-route-arrivee="@Model.DateArrivee.ToString("yyyy-MM-dd")"
                                    asp-route-depart="@Model.DateDepart.ToString("yyyy-MM-dd")"
                                    asp-route-personnes="@Model.NombrePersonnes"
-                                   class="btn btn-success btn-sm fw-semibold">Réserver</a>
+                                   class="btn btn-atlas btn-sm">Réserver</a>
                             </div>
                         </div>
                     </div>

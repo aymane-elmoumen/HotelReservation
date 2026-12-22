@@ -38,6 +38,7 @@
                         <Button Content="👔  Employés" Style="{StaticResource NavButton}" Click="NavEmployes_Click"/>
                         <Button x:Name="BtnNavAlertes" Content="🔔  Alertes" Style="{StaticResource NavButton}" Click="NavAlertes_Click"/>
                         <Button Content="📤  Import / Export" Style="{StaticResource NavButton}" Click="NavImportExport_Click"/>
+                        <Button Content="📧  Configurer SMTP" Style="{StaticResource NavButton}" Click="NavSmtp_Click"/>
                         <Button Content="📜  Fichiers Logs" Style="{StaticResource NavButton}" Click="NavLogs_Click"/>
                     </StackPanel>
                 </ScrollViewer>

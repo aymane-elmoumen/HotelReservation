@@ -3,34 +3,36 @@
     ViewData["Title"] = "Connexion Client";
 }
 
-<div class="row justify-content-center">
+<div class="row justify-content-center py-4">
     <div class="col-md-5">
-        <div class="card shadow-sm border-0">
-            <div class="card-body p-4">
-                <h3 class="fw-bold text-primary mb-3 text-center">Connexion Espace Client</h3>
-                <form asp-action="Login" method="post">
-                    <input type="hidden" asp-for="ReturnUrl" />
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="atlas-card p-4 p-lg-5">
+            <div class="text-center mb-4">
+                <div class="font-script" style="font-size:1.75rem;">Atlas Royal</div>
+                <h3 class="fw-bold mb-1">Connexion Espace Client</h3>
+                <p class="text-muted small mb-0">Accédez à vos réservations et bons PDF</p>
+            </div>
+            <form asp-action="Login" method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label fw-semibold"></label>
-                        <input asp-for="Email" class="form-control" placeholder="client@hotel.ma" />
-                        <span asp-validation-for="Email" class="text-danger small"></span>
-                    </div>
-
-                    <div class="mb-3">
-                        <label asp-for="Password" class="form-label fw-semibold">Mot de passe</label>
-                        <input asp-for="Password" class="form-control" />
-                        <span asp-validation-for="Password" class="text-danger small"></span>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary w-100 fw-semibold">Se connecter</button>
-                </form>
-
-                <div class="alert alert-light border mt-3 mb-0 small">
-                    Compte démo : <code>client@hotel.ma</code> / <code>Client123!</code><br/>
-                    Pas encore de compte ? <a asp-action="Register">Créer un compte</a>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label small fw-semibold"></label>
+                    <input asp-for="Email" class="form-control" placeholder="client@hotel.ma" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
                 </div>
+
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label small fw-semibold">Mot de passe</label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-atlas w-100 py-2 fw-semibold">Se connecter</button>
+            </form>
+
+            <div class="p-3 rounded-3 mt-4 small" style="background-color:var(--atlas-cream);border:1px solid var(--atlas-border);">
+                Compte démo : <code>client@hotel.ma</code> / <code>Client123!</code><br/>
+                Pas encore de compte ? <a asp-action="Register" style="color:var(--atlas-gold);font-weight:600;">Créer un compte</a>
             </div>
         </div>
     </div>

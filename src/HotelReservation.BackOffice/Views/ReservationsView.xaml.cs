@@ -227,8 +227,33 @@ var qrPng = AppServices.QrCodeService.GenerateQrCodePng(
                 AppServices.QrCodeService.BuildReservationQrPayload(fullRes), 10);
             var pdfBytes = AppServices.PdfService.GenerateReservationVoucherPdf(fullRes, qrPng);
 
-await AppServices.CreateEmailService().SendReservationConfirmationAsync(fullRes, pdfBytes);
-            MessageBox.Show($"Email asynchrone envoyé à {fullRes.Client?.Email} !\n(Si aucun SMTP n'est configuré, le fichier .eml est enregistré dans shared/data/outbox).", "Email envoyé", MessageBoxButton.OK, MessageBoxImage.Information);
+            var emailService = AppServices.CreateConcreteEmailService();
+            await emailService.SendReservationConfirmationAsync(fullRes, pdfBytes);
+
+            if (emailService.LastResult?.SentViaSmtp == true)
+            {
+                MessageBox.Show($"Email envoyé avec succès à {fullRes.Client?.Email} via SMTP ({AppServices.EmailConfig.SmtpHost}) !", "Email envoyé", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else if (!emailService.IsSmtpConfigured)
+            {
+                var openSmtp = MessageBox.Show(
+                    $"Aucun serveur SMTP n'est configuré.\nLe fichier .eml a été enregistré dans shared/data/outbox.\n\nVoulez-vous configurer le serveur SMTP maintenant ?",
+                    "SMTP non configuré",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+                if (openSmtp == MessageBoxResult.Yes)
+                {
+                    new SmtpSettingsWindow { Owner = Window.GetWindow(this) }.ShowDialog();
+                }
+            }
+            else
+            {
+                MessageBox.Show(
+                    $"Échec de l'envoi SMTP ({emailService.LastResult?.SmtpError}).\nL'email a été sauvegardé localement dans shared/data/outbox.",
+                    "Avertissement SMTP",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
         }
         catch (Exception ex)
         {

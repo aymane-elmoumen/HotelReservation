@@ -56,6 +56,7 @@ private void NavDashboard_Click(object sender, RoutedEventArgs e) => NavigateTo(
     private void NavEmployes_Click(object sender, RoutedEventArgs e) => NavigateTo("Gestion des Employés / Utilisateurs", new EmployesView());
     private void NavAlertes_Click(object sender, RoutedEventArgs e) => NavigateTo("Centre d'Alertes", new AlertesView());
     private void NavImportExport_Click(object sender, RoutedEventArgs e) => NavigateTo("Exportation & Importation (Excel / CSV)", new ImportExportView());
+    private void NavSmtp_Click(object sender, RoutedEventArgs e) => new SmtpSettingsWindow { Owner = this }.ShowDialog();
     private void NavLogs_Click(object sender, RoutedEventArgs e) => NavigateTo("Consultation des Fichiers Logs", new LogsView());
 
 private void BtnDeconnexion_Click(object sender, RoutedEventArgs e)
